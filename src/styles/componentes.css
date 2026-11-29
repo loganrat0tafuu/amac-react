@@ -1,0 +1,935 @@
+/* componentes.css
+Estilos que vamos a reutilizar en las paginas de AMAC!!!! */
+
+/* TITULOS Y TEXTOS */
+/* se acomoda  el titulo y su descripcion */
+.titulo-pagina {
+    display: grid;
+    gap: var(--espacio-1);
+    margin-bottom: var(--espacio-5);
+}
+
+/* Evito que el boton junto al titulo se estire */
+.titulo-pagina .boton {
+    justify-self: start;
+}
+
+/* se pone el titulo a la izquierda y las acciones a la derecha */
+.encabezado-panel {
+    display: flex;
+    flex-wrap: wrap; /* Si no caben, los elementos pasan a otra fila */
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--espacio-3);
+    margin-bottom: var(--espacio-5);
+}
+
+.encabezado-panel .titulo-pagina {
+    margin-bottom: 0;
+}
+
+/* Separo esta seccion de la anterior */
+.seccion {
+    margin-top: var(--espacio-5);
+}
+
+/*color para textos secundarios */
+.texto-2 {
+    color: var(--texto-2);
+}
+
+/* BOTONES */
+/* Estilos que comparten todos los botones */
+.boton {
+    display: inline-flex; /* Acomoda el icono y el texto en una fila */
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio-1);
+    min-height: var(--alto-boton);
+    padding: 0 1.25rem;
+    border: var(--grosor-borde) solid transparent; /* se mantiene el mismo tamaño aunque el borde sea invisible */
+    border-radius: var(--radio-boton);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none; /* se quita el subrayado de los enlaces que parecen botones */
+    cursor: pointer; 
+}
+
+/*COLORES !*/
+/* Boton principal coral */
+.boton--coral {
+    background-color: var(--coral);
+    color: var(--texto);
+}
+
+/* Cambio el color cuando paso el mouse */
+.boton--coral:hover {
+    background-color: var(--coral-hover);
+}
+
+/* Boton blanco con borde */
+.boton--secundario {
+    background-color: var(--fondo);
+    border-color: var(--marino);
+    color: var(--texto);
+}
+
+.boton--secundario:hover {
+    background-color: var(--coral-tinte);
+}
+
+/* Boton oscuro */
+.boton--oscuro {
+    background-color: var(--marino);
+    color: var(--texto-invertido);
+}
+
+.boton--oscuro:hover {
+    background-color: var(--texto-2);
+}
+
+/* Hago que el boton ocupe todo el ancho */
+.boton--bloque {
+    width: 100%;
+}
+
+/* Boton que uso para Mostrar contraseña */
+.boton-texto {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espacio-1);
+    min-height: 2.875rem; 
+    padding: 0 0.625rem;
+    border: none;
+    background: none;
+    color: var(--texto);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Acomodo varios botones en una fila */
+.grupo-botones {
+    display: flex;
+    flex-wrap: wrap; /* Si no caben, pasan a otra fila */
+    gap: var(--espacio-2);
+}
+
+/* TARJETAS */
+/* Caja blanca que se reutiliza para formularios y tarjetas */
+.tarjeta {
+    display: grid;
+    gap: var(--espacio-3);
+    align-content: start; /* se empieza  a acomodar el contenido desde arriba */
+    padding: var(--espacio-4);
+    background-color: var(--fondo);
+    border: var(--grosor-borde) solid var(--gris);
+    border-radius: var(--radio-tarjeta);
+}
+
+/* Cambio la caja a gris para avisos y filtros */
+.tarjeta--gris {
+    background-color: var(--gris);
+    border-color: var(--gris);
+}
+
+/* Cambio la fuente de los subtitulos dentro de la tarjeta */
+.tarjeta h2 {
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-h3);
+    font-weight: 700;
+}
+
+/* se meustram numeros grandes del panel */
+.cifra {
+    font-size: var(--texto-cifra);
+    font-weight: 700;
+}
+
+/* Etiqueta del dato: se ve en celular y se oculta en computadora */
+.etiqueta-dato {
+    display: block;
+    font-weight: 700;
+    color: var(--texto-2);
+}
+
+/* Encabezado de tabla: se muestra en computadora */
+.tabla-cabecera {
+    display: none;
+}
+
+/* LISTAS Y COLUMNAS */
+/* Quito los puntos de la lista y separo sus elementos */
+.lista {
+    display: grid;
+    gap: var(--espacio-4);
+    padding: 0;
+    list-style: none;
+}
+
+/* Permito que los elementos ocupen todo el ancho */
+.lista > li {
+    max-width: none;
+}
+
+/* Uso grid para acomodar columnas segun el tamaño de pantalla */
+.columnas {
+    display: grid;
+    gap: var(--espacio-4);
+}
+
+/* Lista de avisos con puntos */
+.lista-puntos {
+    display: grid;
+    gap: var(--espacio-2);
+    padding-left: var(--espacio-4);
+}
+
+/* Con ::marker cambio el color del punto */
+.lista-puntos li::marker {
+    color: var(--texto);
+}
+
+/* ESTATUS Y EXPERIENCIA */
+
+/* Muestro el estatus con texto e icono, no solo color */
+.etiqueta-estatus {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espacio-1);
+    width: fit-content; /* El ancho se ajusta al texto */
+    padding: 0.375rem var(--espacio-3);
+    border-radius: 999px; /* Redondeo la etiqueta para que parezca una pastilla */
+    font-weight: 700;
+}
+
+/* Ajusto el tamaño del icono del estatus */
+.etiqueta-estatus .icono {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+/* Estatus enviada */
+.etiqueta-estatus--enviada {
+    background-color: var(--azul-amac);
+}
+
+/* Estatus en revision o pausada */
+.etiqueta-estatus--revision,
+.etiqueta-estatus--pausada {
+    background-color: var(--aviso-fondo);
+    color: var(--aviso);
+}
+
+/* Estatus aceptada o activa */
+.etiqueta-estatus--aceptada,
+.etiqueta-estatus--activa {
+    background-color: var(--exito-fondo);
+    color: var(--exito);
+}
+
+/* Estatus rechazada */
+.etiqueta-estatus--rechazada {
+    background-color: var(--error-fondo);
+    color: var(--error);
+}
+
+/* Estatus cerrada */
+.etiqueta-estatus--cerrada {
+    background-color: var(--gris);
+    color: var(--texto-2);
+}
+
+/* Etiquetas para las areas de experiencia */
+.etiqueta-experiencia {
+    padding: 0.25rem var(--espacio-2);
+    border-radius: 999px;
+    background-color: var(--coral-tinte);
+    font-weight: 700;
+}
+
+/* Acomodo varias etiquetas en una fila */
+.etiquetas-experiencia {
+    display: flex;
+    flex-wrap: wrap; /* Si no caben, pasan a la siguiente fila */
+    gap: var(--espacio-1);
+    padding: 0;
+    list-style: none;
+}
+
+/* FORMULARIOS */
+/* Centro el formulario y acomodo los campos en una columna */
+.formulario {
+    display: grid;
+    gap: var(--espacio-4);
+    width: 47.5rem;
+    max-width: 100%; /* Evito que el formulario se salga de la pantalla */
+    margin: 0 auto; 
+}
+
+/* Hago mas angosto el formulario de inicio de sesion */
+.formulario--login {
+    width: 35rem;
+    gap: 1.25rem;
+}
+
+/* El formulario de empresa ocupa todo el ancho */
+.formulario--ancho {
+    width: 100%;
+}
+
+/* Acomodo la etiqueta arriba del campo */
+.campo-formulario {
+    display: grid;
+    gap: var(--espacio-1);
+    align-content: start;
+}
+
+/* Pongo las etiquetas en negritas */
+.campo-formulario label,
+fieldset legend {
+    font-weight: 700;
+}
+
+/* Estilos de los campos donde escribo o selecciono datos */
+.campo-formulario input,
+.campo-formulario select,
+.campo-formulario textarea {
+    width: 100%;
+    min-height: var(--alto-boton);
+    padding: 0 var(--espacio-3);
+    border: var(--grosor-borde) solid var(--borde);
+    border-radius: var(--radio-campo);
+    background-color: var(--fondo);
+    color: var(--texto);
+}
+
+/* Dejo mas alto el campo de texto largo */
+.campo-formulario textarea {
+    min-height: 8.25rem;
+    padding: 0.875rem var(--espacio-3);
+    resize: vertical; /* Permito cambiar la altura, pero no el ancho */
+}
+
+/* Texto de ayuda debajo del campo */
+.campo-formulario__ayuda {
+    color: var(--texto-2);
+}
+
+/* Acomodo el boton Mostrar dentro de la contraseña */
+.campo-formulario__grupo {
+    position: relative; /* Tomo esta caja como referencia para colocar el boton */
+    display: flex;
+    align-items: center; 
+}
+
+/* Dejo espacio para que el texto no quede debajo de Mostrar */
+.campo-formulario__grupo input {
+    padding-right: 8rem;
+}
+
+/* Pongo el boton a la derecha */
+.campo-formulario__grupo .boton-texto {
+    position: absolute;
+    right: 0.375rem;
+}
+
+/* Quito el borde que trae fieldset por defecto */
+fieldset {
+    display: grid;
+    gap: var(--espacio-2);
+    min-width: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Acomodo el checkbox o radio junto a su texto */
+.opcion {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    min-height: 3rem; /* Dejo espacio suficiente para tocar la opcion */
+    cursor: pointer;
+}
+
+/* Defino el tamaño y color de las casillas */
+.opcion input {
+    width: 1.625rem;
+    height: 1.625rem;
+    flex: none; /* Evito que la casilla se haga mas pequeña */
+    accent-color: var(--marino); /* Cambio el color cuando marco la casilla */
+}
+
+/* Separo los botones de Regresar y Continuar */
+.formulario-acciones {
+    display: grid; /* En celular los acomodo uno debajo de otro */
+    gap: var(--espacio-3);
+    padding-top: var(--espacio-5);
+    border-top: var(--grosor-borde) solid var(--linea);
+}
+
+/* Linea que separa partes del formulario */
+hr {
+    border: none;
+    border-top: var(--grosor-borde) solid var(--gris);
+}
+
+/* PASOS DEL REGISTRO */
+/* Acomodo los pasos en una fila */
+.pasos {
+    display: flex;
+    flex-wrap: wrap; /* Si no caben en celular, pasan abajo */
+    align-items: center;
+    gap: var(--espacio-3);
+    padding: 0;
+    list-style: none;
+}
+
+/* Cada paso tiene un numero y su nombre */
+.pasos__item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 700;
+    color: var(--texto-2);
+}
+
+/* Hago el circulo que contiene el numero */
+.pasos__numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: var(--fondo);
+    border: var(--grosor-borde) solid var(--borde);
+    border-radius: 50%; /* Con 50% hago que el borde sea circular */
+}
+
+/* Flex: 1 hace que la linea ocupe el espacio disponible */
+.pasos__linea {
+    flex: 1;
+    min-width: 1rem;
+    height: var(--grosor-borde);
+    background-color: var(--borde);
+}
+
+/* Destaco el texto del paso actual y de los terminados */
+.pasos__item--actual,
+.pasos__item--listo {
+    color: var(--texto);
+}
+
+/* Marco el paso actual en coral */
+.pasos__item--actual .pasos__numero {
+    background-color: var(--coral);
+    border-color: var(--coral);
+}
+
+/* Marco en verde los pasos terminados */
+.pasos__item--listo .pasos__numero {
+    background-color: var(--exito);
+    border-color: var(--exito);
+    color: var(--texto-invertido);
+}
+
+/* Con ::after agrego la palomita sin escribirla en HTML */
+.pasos__item--listo .pasos__numero::after {
+    content: "✓";
+}
+
+/* SUBIR ARCHIVOS */
+/* Creo la caja para subir el curriculum, logo o portada */
+.subida-archivo {
+    display: grid;
+    justify-items: start; /* Evito que el boton ocupe toda la fila */
+    gap: var(--espacio-2);
+    padding: 1.25rem;
+    border: var(--grosor-borde) solid var(--borde);
+    border-radius: var(--radio-boton);
+}
+
+/* Con + marco el label que esta justo despues del input al usar Tab */
+.subida-archivo input:focus-visible + label {
+    outline: 3px solid var(--marino);
+    outline-offset: 3px;
+}
+
+/* MENSAJES */
+/* Estilos que comparten los mensajes */
+.mensaje {
+    display: flex;
+    align-items: flex-start; /* Dejo el icono alineado arriba si el texto ocupa varias lineas */
+    gap: var(--espacio-2);
+    padding: var(--espacio-3) 1.25rem;
+    border-radius: var(--radio-boton);
+    background-color: var(--azul-amac);
+}
+
+/* Aviso en color arena */
+.mensaje--aviso {
+    background-color: var(--aviso-fondo);
+    color: var(--aviso);
+}
+
+/* Mensaje de exito */
+.mensaje--exito {
+    background-color: var(--exito-fondo);
+    color: var(--exito);
+}
+
+/* VENTANA DE CONFIRMACION */
+/* La ventana esta escondida y cubre toda la pantalla al abrirse */
+.ventana {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50; /* Coloco la ventana encima de los demas elementos */
+    align-items: center;
+    justify-content: center; /* Centro la tarjeta dentro de la ventana */
+    padding: var(--margen-lateral);
+    background-color: rgb(32 41 69 / 0.6); /* Uso un fondo marino transparente */
+}
+
+/* Con :target muestro la ventana al entrar a su enlace #id */
+.ventana:target {
+    display: flex;
+}
+
+/* Limito el ancho de la tarjeta dentro de la ventana */
+.ventana .tarjeta {
+    width: 30rem;
+    max-width: 100%;
+}
+
+/* PAGINA 404 */
+/* Centro el contenido de la pagina de error */
+.pagina-error {
+    display: grid;
+    justify-items: center;
+    gap: var(--espacio-3);
+    text-align: center;
+}
+
+/* Numero 404 grande en coral */
+.codigo-error {
+    font-family: var(--fuente-titulos);
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--coral);
+}
+
+/* TABLET: 768px o mas */
+@media (min-width: 768px) {
+
+    /* Acomodo las columnas en dos */
+    .columnas {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Coloco un boton a cada lado */
+    .formulario-acciones {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    /* Separo los datos y el estatus del candidato en dos columnas */
+    .tarjeta--candidato {
+        grid-template-columns: 1fr 23rem;
+        column-gap: var(--espacio-5);
+    }
+
+    .tarjeta__estatus {
+        padding-left: var(--espacio-5);
+        border-left: var(--grosor-borde) solid var(--gris);
+    }
+
+}
+
+/* COMPUTADORA: 1024px o mas */
+@media (min-width: 1024px) {
+
+    /* Aumento el espacio lateral de los botones */
+    .boton {
+        padding: 0 1.75rem;
+    }
+
+    /* Aumento el espacio interior del login */
+    .formulario--login {
+        padding: 2.5rem;
+    }
+
+    /* Acomodo las tarjetas en tres columnas */
+    .columnas--3 {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    /* Divido Mis solicitudes en cuatro columnas */
+    .tarjeta--fila,
+    .tabla-cabecera {
+        grid-template-columns: 2fr 1fr 1.2fr 2fr;
+        column-gap: 0;
+    }
+
+    /* Divido Mis vacantes en tres columnas */
+    .tarjeta--fila-3,
+    .tabla-cabecera--3 {
+        grid-template-columns:  5fr 2fr 2fr;
+        align-items: baseline;
+    }
+
+    /* Muestro los encabezados de la tabla */
+    .tabla-cabecera {
+        display: grid;
+        padding: 0 var(--espacio-4);
+        font-weight: 700;
+        color: var(--texto-2);
+    }
+
+    /* Oculto las etiquetas visualmente, pero siguen disponibles para lectores de pantalla */
+    .etiqueta-dato {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+}
+
+/* SE AGREGO !!!!! LISTADO Y DETALLE DE VACANTES */
+/* acomodo los iconos con su texto en una fila */
+.con-icono {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espacio-1);
+}
+
+/* en celular pongo el buscador y el boton uno abajo del otro */
+.buscador {
+    display: grid;
+    gap: var(--espacio-3);
+}
+
+/* aqui usamos grid para acomodar filtros y vacantes */
+/* tmb lo usamos para la info y el boton de postularme */
+.listado,
+.detalle {
+    display: grid;
+    gap: var(--espacio-5);
+    align-items: start;
+}
+
+/* dejo menos espacio entre los titulos y sus textos */
+.detalle section {
+    display: grid;
+    gap: var(--espacio-1);
+}
+
+/* los titulos del detalle usan work sans, no baskerville */
+.detalle h2 {
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-h3);
+    font-weight: 700;
+}
+
+/* tablet: el boton Buscar se pone al lado del cuadro */
+@media (min-width: 768px) {
+    .buscador {
+        grid-template-columns: 1fr auto;
+        align-items: end;
+    }
+}
+
+/* computadora: filtros a la izquierda, tarjetas a la derecha !!!!!!!!!!!!!!!*/
+@media (min-width: 1024px) {
+    .listado {
+        grid-template-columns: 22.5rem 1fr;
+    }
+
+    .detalle {
+        grid-template-columns: 1fr 24.5rem;
+        column-gap: var(--espacio-6);
+    }
+}
+
+/* CONFIRMACION (solicitud-enviada.html) */
+/* Centro todo y le pongo un ancho maximo para que no quede tan ancho */
+.confirmacion {
+    display: grid;
+    justify-items: center;
+    gap: var(--espacio-3);
+    max-width: 36rem;
+    margin-inline: auto;
+    text-align: center;
+}
+
+/* Circulo verde con la palomita */
+.confirmacion__icono {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 999px;
+    background-color: var(--exito-fondo);
+    color: var(--exito);
+}
+
+/* Palomita mas grande que los iconos normales */
+.confirmacion__icono .icono {
+    width: 2rem;
+    height: 2rem;
+}
+
+/* El resumen ocupa todo el ancho y su texto va a la izquierda */
+.confirmacion .tarjeta {
+    width: 100%;
+    gap: var(--espacio-2);
+    text-align: left;
+}
+
+/* Cada fila del resumen: titulo a la izquierda, dato a la derecha */
+.confirmacion__fila {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    align-items: center;
+}
+
+/* Centro los botones */
+.confirmacion .grupo-botones {
+    justify-content: center;
+}
+
+/* Iconos que se usan con <use href="#..."> */
+.icono {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Avisos: los puntos van en coral */
+.lista-puntos li::marker {
+    color: var(--coral);
+}
+
+/* Titulos que son enlace: sin subrayado, se subrayan con mouse o Tab */
+.tarjeta h3 a {
+    text-decoration: none;
+}
+
+.tarjeta h3 a:hover,
+.tarjeta h3 a:focus-visible {
+    text-decoration: underline;
+}
+
+/* Enlace "Regresar" (se usa junto con .con-icono) */
+.enlace-volver {
+    min-height: 3rem;
+    margin-bottom: var(--espacio-3);
+}
+
+/* Solicitud que se puede retirar: borde coral */
+.tarjeta--destacada {
+    border-color: var(--coral);
+}
+
+/* Textos y botones uno debajo del otro (columna de acciones, bloque de vacante) */
+.pila {
+    display: grid;
+    gap: var(--espacio-2);
+    justify-items: start;
+}
+
+/* Tarjeta de candidato: sus dos columnas acomodan el contenido con espacio */
+.tarjeta--candidato > div {
+    display: grid;
+    gap: var(--espacio-2);
+    align-content: start;
+}
+
+/* Filtros: el checkbox queda alineado con los selects */
+.tarjeta--gris.columnas {
+    align-items: end;
+}
+
+/* Flecha de los select, como en el Figma */
+.campo-formulario select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23202945' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.25rem;
+}
+
+/* Celular: linea entre los datos del candidato y su estatus */
+@media (max-width: 767px) {
+    .tarjeta__estatus {
+        padding-top: var(--espacio-3);
+        border-top: var(--grosor-borde) solid var(--gris);
+    }
+}
+
+/* COMPUTADORA: 1024px o mas */
+@media (min-width: 1024px) {
+    /* Mis solicitudes: contenido de cada fila centrado en vertical */
+    .tarjeta.tarjeta--fila {
+        align-items: center;
+    }
+}
+
+/* MIS VACANTES: espacio entre el titulo y los botones */
+.tarjeta--fila-3 .grupo-botones {
+    margin-top: var(--espacio-2);
+}
+
+/* MIS VACANTES: botones mas compactos para que quepan en una linea */
+.tarjeta--fila-3 .boton {
+    min-height: 2.75rem; /* 44px, el minimo para que se puedan tocar */
+    padding: 0 1rem;
+}
+
+/* Separo los titulos de la tabla de la primera tarjeta */
+.tabla-cabecera {
+    margin-bottom: var(--espacio-2);
+}
+
+
+/* VACANTES GUARDADAS (vacantes-guardadas-candidato.html) */
+
+/* La lista de guardadas no ocupa todo el ancho, asi la tarjeta queda como en el Figma */
+.guardadas {
+    max-width: 45rem;
+}
+
+/* El texto debajo del titulo ocupa todo el ancho (en base.css los parrafos tienen max-width: 70ch) */
+.titulo-pagina--ancho p {
+    max-width: none;
+}
+
+/* Boton "Guardada": fondo coral clarito para que se vea que ya esta activado */
+.boton--guardada {
+    background-color: var(--coral-tinte);
+}
+
+/* El corazon del boton va relleno de coral */
+.boton--guardada .icono {
+    color: var(--coral);
+    fill: currentColor; /* currentColor usa el mismo color de arriba */
+}
+
+/* PERFIL DE LA EMPRESA (perfil-empresa.html) */
+/* Cuadro azul donde va la portada de la empresa */
+.portada {
+    display: grid;
+    place-items: center; /* centro el texto adentro */
+    min-height: 9.5rem;
+    border-radius: var(--radio-tarjeta);
+    background-color: var(--azul-amac);
+}
+
+/* Logo a la izquierda y nombre de la empresa a la derecha */
+.empresa-encabezado {
+    display: flex;
+    flex-wrap: wrap; /* en celular si no cabe se baja */
+    align-items: flex-start;
+    gap: var(--espacio-4);
+}
+
+/* Cuadro del logo */
+.empresa-logo {
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    height: 6rem;
+    border: var(--grosor-borde) solid var(--gris);
+    border-radius: var(--radio-tarjeta);
+}
+
+/* En las tarjetas de datos el titulo y el dato van mas pegados */
+.datos-empresa .tarjeta {
+    gap: var(--espacio-1);
+}
+
+/* El correo es una palabra muy larga, con esto se parte en dos renglones en celular */
+.datos-empresa a {
+    overflow-wrap: anywhere;
+}
+
+/* RECUPERAR CONTRASEÑA (recuperar-contrasena.html) */
+/* Enlace centrado dentro del formulario, como "Regresar a iniciar sesión" */
+.enlace-centrado {
+    justify-self: center; /* lo centra dentro del grid del formulario */
+}
+
+/* CODIGO DE VERIFICACION (codigo-contrasena.html) 
+Campo del codigo: numeros para que sea facil ver cuantos numeros lleva escritos */
+.campo-formulario .campo-codigo {
+    font-size: var(--texto-h2);
+    font-weight: 700; /* num en negritas */
+    letter-spacing: 0.5em; /* espacio entre cada numero */
+    text-align: center;
+}
+
+/* Mensaje de error en rojo (por ejemplo cuando el codigo esta mal) */
+.mensaje--error {
+    background-color: var(--error-fondo);
+    color: var(--error);
+}
+
+/* Si un campo tiene un error, su borde se pone rojo */
+.campo-formulario input[aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+/* PUBLICAR VACANTE (Publica-vacante.html) */
+/* Las etapas del proceso de seleccion van mas juntas */
+.lista--etapas {
+    gap: var(--espacio-2);
+}
+
+/* Cada etapa: texto a la izquierda y "Quitar" a la derecha, centrados en vertical */
+.etapa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio-3);
+    padding: var(--espacio-2) var(--espacio-3);
+}
+
+/* "Quitar" va subrayado, como un enlace, para que se vea que se puede picar */
+.etapa .boton-texto {
+    text-decoration: underline;
+}
+
+/* Hace mas angosto el contenido de la pagina y lo centra.
+   Es el mismo ancho del formulario (47.5rem) para que todo quede alineado */
+.contenedor--angosto {
+    width: min(100% - 2 * var(--margen-lateral), 47.5rem);
+}
+
+/* PERFIL DEL CANDIDATO (perfil-candidato.html) */
+/* Fila con un texto a la izquierda y un boton a la derecha (como el curriculum) */
+/* en celular si no cabe el boton se baja */
+.fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio-3);
+}
+
+.grupo-botones--derecha {
+    justify-content: flex-end;
+}
+ 
+/* La portada ocupa todo el ancho de su columna (dentro de .pila los elementos se encogen) */
+.pila .portada {
+    justify-self: stretch;
+}
+ 
