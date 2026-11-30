@@ -171,3 +171,57 @@ create policy "Empresa cambia el estatus" on public.solicitudes
 -- De una solicitud solo se puede modificar el estatus
 revoke update on public.solicitudes from anon, authenticated;
 grant update (estatus) on public.solicitudes to authenticated;
+
+-- =========================================================
+-- CAMBIOS NUESTROS: datos extra del registro de candidato
+-- (el PDF dice que podemos agregar columnas)
+-- =========================================================
+alter table public.perfiles
+    add column apellido_paterno text,
+    add column apellido_materno text,
+    add column fecha_nacimiento date,
+    add column sexo             text check (sexo in ('Mujer', 'Hombre')),
+    add column estudios         text,
+    add column aviso_por        text check (aviso_por in ('correo', 'celular')),
+    add column calle            text,
+    add column codigo_postal    text,
+    add column municipio        text,
+    add column areas            text[],   -- lista de areas de experiencia
+    add column habilidades      text;
+
+-- El trigger ahora tambien guarda los datos nuevos
+create or replace function public.crear_perfil()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+    insert into public.perfiles (id, rol, nombre, telefono, edad, colonia, experiencia, giro, apellido_paterno, apellido_materno, fecha_nacimiento, sexo, estudios, aviso_por, calle, codigo_postal, municipio, areas, habilidades)
+    values (
+        new.id,
+        case when new.raw_user_meta_data->>'rol' = 'empresa' then 'empresa' else 'candidato' end,
+        coalesce(new.raw_user_meta_data->>'nombre', 'Sin nombre'),
+        new.raw_user_meta_data->>'telefono',
+        nullif(new.raw_user_meta_data->>'edad', '')::int,
+        new.raw_user_meta_data->>'colonia',
+        new.raw_user_meta_data->>'experiencia',
+        new.raw_user_meta_data->>'giro',
+        new.raw_user_meta_data->>'apellido_paterno',
+        new.raw_user_meta_data->>'apellido_materno',
+        nullif(new.raw_user_meta_data->>'fecha_nacimiento', '')::date,
+        nullif(new.raw_user_meta_data->>'sexo', ''),
+        new.raw_user_meta_data->>'estudios',
+        nullif(new.raw_user_meta_data->>'aviso_por', ''),
+        new.raw_user_meta_data->>'calle',
+        new.raw_user_meta_data->>'codigo_postal',
+        new.raw_user_meta_data->>'municipio',
+        -- las areas llegan como lista de JSON y las paso a lista de texto
+        case when new.raw_user_meta_data ? 'areas'
+            then array(select jsonb_array_elements_text(new.raw_user_meta_data->'areas'))
+        end,
+        new.raw_user_meta_data->>'habilidades'
+    );
+    return new;
+end;
+$$;
+
+-- El candidato tambien puede editar sus datos nuevos (para Mi perfil)
+grant update (apellido_paterno, apellido_materno, fecha_nacimiento, sexo, estudios, aviso_por, calle, codigo_postal, municipio, areas, habilidades)
+    on public.perfiles to authenticated;
