@@ -11,6 +11,7 @@ import EmpresaVacantes from './pages/EmpresaVacantes'
 import SolicitudesRecibidas from './pages/SolicitudesRecibidas'
 import MiEmpresa from './pages/MiEmpresa'
 import NoEncontrada from './pages/NoEncontrada'
+import RutaProtegida from './components/RutaProtegida'
 
 export default function App() {
   return (
@@ -23,18 +24,20 @@ export default function App() {
       {/* Encabezado y Pie se quedan fijos, solo cambia lo de adentro de Routes segun la direccion */}
       <main id="principal" className="contenedor">
         <Routes>
-          {/* Candidato */}
+          {/*Paginas que puede ver cualquiera, aunque no haya iniciado sesion*/}
           <Route path="/" element={<ListadoVacantes />} />
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<RegistroCandidato />} />
-          <Route path="/mis-solicitudes" element={<MisSolicitudes />} />
-          <Route path="/guardadas" element={<VacantesGuardadas />} />
-          <Route path="/mi-perfil" element={<MiPerfil />} />
 
-          {/* Empresa */}
-          <Route path="/empresa/vacantes" element={<EmpresaVacantes />} />
-          <Route path="/empresa/solicitudes" element={<SolicitudesRecibidas />} />
-          <Route path="/empresa/mi-empresa" element={<MiEmpresa />} />
+          {/* Solo entra el candidato: si no inicio sesion va a login, si es empresa va al inicio */}
+          <Route path="/mis-solicitudes" element={<RutaProtegida rol="candidato"><MisSolicitudes /></RutaProtegida>} />
+          <Route path="/guardadas" element={<RutaProtegida rol="candidato"><VacantesGuardadas /></RutaProtegida>} />
+          <Route path="/mi-perfil" element={<RutaProtegida rol="candidato"><MiPerfil /></RutaProtegida>} />
+
+          {/* Empresa: solo entra la empresa */}
+          <Route path="/empresa/vacantes" element={<RutaProtegida rol="empresa"><EmpresaVacantes /></RutaProtegida>} />
+          <Route path="/empresa/solicitudes" element={<RutaProtegida rol="empresa"><SolicitudesRecibidas /></RutaProtegida>} />
+          <Route path="/empresa/mi-empresa" element={<RutaProtegida rol="empresa"><MiEmpresa /></RutaProtegida>} />
 
           {/* Si la direccion no existe sale la pagina 404 */}
           <Route path="*" element={<NoEncontrada />} />
