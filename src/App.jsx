@@ -18,8 +18,7 @@ export default function App() {
       {/* Enlace para ir directo al contenido usando Tab */}
       <a className="saltar-contenido" href="#principal">Saltar al contenido</a>
 
-      {/* Prueba: cambien rol a "visitante", "candidato" o "empresa" para ver los 3 menus */}
-      <Encabezado rol="candidato" nombre="María" />
+      <Encabezado />
 
       {/* Encabezado y Pie se quedan fijos, solo cambia lo de adentro de Routes segun la direccion */}
       <main id="principal" className="contenedor">

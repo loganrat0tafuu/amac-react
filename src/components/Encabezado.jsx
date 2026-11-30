@@ -1,5 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 import IconoTelefono from './IconoTelefono'
+import { useAuth } from '../context/AuthContext'
+import { supabase } from '../lib/supabase'
 
 // Menu de cada tipo de usuario
 // Antes copiabamos el menu en cada pagina, ahora solo cambia esta lista
@@ -22,10 +24,21 @@ const menus = {
     ],
 }
 
-// rol y nombre llegan como props. Mas adelante los vamos a sacar de la sesion de Supabase
-export default function Encabezado({ rol = 'visitante', nombre }) {
-    const opciones = menus[rol]
+// El rol y el nombre ahora salen de la sesion de Supabase
+export default function Encabezado() {
+    const { perfil } = useAuth()
+
+    // Si nadie inicio sesion es visitante. El admin por ahora ve el menu de visitante
+    const rol = perfil?.rol || 'visitante'
+    const nombre = perfil?.nombre
+    const opciones = menus[rol] || menus.visitante
     const esEmpresa = rol === 'empresa'
+
+    // RF-009: cierra la sesion en Supabase. El Link ya nos regresa al inicio
+    async function cerrarSesion() {
+        await supabase.auth.signOut()
+    }
+
     return (
         <>
             {/* BARRA DE AYUDA */}
@@ -48,7 +61,7 @@ export default function Encabezado({ rol = 'visitante', nombre }) {
                         ) : (
                             <>
                                 <span>Hola, {nombre}</span>
-                                <Link to="/login">Cerrar sesión</Link>
+                                <Link to="/" onClick={cerrarSesion}>Cerrar sesión</Link>
                             </>
                         )}
                     </div>
@@ -103,7 +116,7 @@ export default function Encabezado({ rol = 'visitante', nombre }) {
                                         <li><Link to="/registro">Registrarme</Link></li>
                                     </>
                                 ) : (
-                                    <li><Link to="/login">Cerrar sesión</Link></li>
+                                    <li><Link to="/" onClick={cerrarSesion}>Cerrar sesión</Link></li>
                                 )}
                             </ul>
                         </nav>
