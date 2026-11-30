@@ -12,6 +12,7 @@ import SolicitudesRecibidas from './pages/SolicitudesRecibidas'
 import MiEmpresa from './pages/MiEmpresa'
 import NoEncontrada from './pages/NoEncontrada'
 import RutaProtegida from './components/RutaProtegida'
+import RegistroEmpresa from './pages/RegistroEmpresa'
 
 export default function App() {
   return (
@@ -24,10 +25,11 @@ export default function App() {
       {/* Encabezado y Pie se quedan fijos, solo cambia lo de adentro de Routes segun la direccion */}
       <main id="principal" className="contenedor">
         <Routes>
-          {/*Paginas que puede ver cualquiera, aunque no haya iniciado sesion*/}
+          {/* Paginas que puede ver cualquiera, aunque no haya iniciado sesion */}
           <Route path="/" element={<ListadoVacantes />} />
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<RegistroCandidato />} />
+          <Route path="/registro-empresa" element={<RegistroEmpresa />} />
 
           {/* Solo entra el candidato: si no inicio sesion va a login, si es empresa va al inicio */}
           <Route path="/mis-solicitudes" element={<RutaProtegida rol="candidato"><MisSolicitudes /></RutaProtegida>} />

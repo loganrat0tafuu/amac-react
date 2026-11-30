@@ -225,3 +225,58 @@ $$;
 -- El candidato tambien puede editar sus datos nuevos (para Mi perfil)
 grant update (apellido_paterno, apellido_materno, fecha_nacimiento, sexo, estudios, aviso_por, calle, codigo_postal, municipio, areas, habilidades)
     on public.perfiles to authenticated;
+
+-- =========================================================
+-- CAMBIOS NUESTROS: datos extra del registro de empresa
+-- =========================================================
+alter table public.perfiles
+    add column rfc                       text,
+    add column contacto_nombres          text,
+    add column contacto_apellido_paterno text,
+    add column contacto_apellido_materno text,
+    add column contacto_telefono         text,
+    add column contacto_correo           text;
+
+-- El trigger ahora tambien guarda los datos de la empresa
+create or replace function public.crear_perfil()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+    insert into public.perfiles (id, rol, nombre, telefono, edad, colonia, experiencia, giro, apellido_paterno, apellido_materno, fecha_nacimiento, sexo, estudios, aviso_por, calle, codigo_postal, municipio, areas, habilidades, rfc, contacto_nombres, contacto_apellido_paterno, contacto_apellido_materno, contacto_telefono, contacto_correo)
+    values (
+        new.id,
+        case when new.raw_user_meta_data->>'rol' = 'empresa' then 'empresa' else 'candidato' end,
+        coalesce(new.raw_user_meta_data->>'nombre', 'Sin nombre'),
+        new.raw_user_meta_data->>'telefono',
+        nullif(new.raw_user_meta_data->>'edad', '')::int,
+        new.raw_user_meta_data->>'colonia',
+        new.raw_user_meta_data->>'experiencia',
+        new.raw_user_meta_data->>'giro',
+        new.raw_user_meta_data->>'apellido_paterno',
+        new.raw_user_meta_data->>'apellido_materno',
+        nullif(new.raw_user_meta_data->>'fecha_nacimiento', '')::date,
+        nullif(new.raw_user_meta_data->>'sexo', ''),
+        new.raw_user_meta_data->>'estudios',
+        nullif(new.raw_user_meta_data->>'aviso_por', ''),
+        new.raw_user_meta_data->>'calle',
+        new.raw_user_meta_data->>'codigo_postal',
+        new.raw_user_meta_data->>'municipio',
+        -- las areas llegan como lista de JSON y las paso a lista de texto
+        case when new.raw_user_meta_data ? 'areas'
+            then array(select jsonb_array_elements_text(new.raw_user_meta_data->'areas'))
+        end,
+        new.raw_user_meta_data->>'habilidades',
+        new.raw_user_meta_data->>'rfc',
+        new.raw_user_meta_data->>'contacto_nombres',
+        new.raw_user_meta_data->>'contacto_apellido_paterno',
+        new.raw_user_meta_data->>'contacto_apellido_materno',
+        new.raw_user_meta_data->>'contacto_telefono',
+        new.raw_user_meta_data->>'contacto_correo'
+    );
+    return new;
+end;
+$$;
+
+-- La empresa puede editar a su persona de contacto (para Mi empresa)
+-- El RFC no, porque en mi-empresa.html dice que no se puede cambiar
+grant update (contacto_nombres, contacto_apellido_paterno, contacto_apellido_materno, contacto_telefono, contacto_correo)
+    on public.perfiles to authenticated;
