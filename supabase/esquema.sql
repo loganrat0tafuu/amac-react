@@ -268,6 +268,6 @@ grant update (contacto_nombres, contacto_apellido_paterno, contacto_apellido_mat
 
 -- CAMBIOS NUESTROS: datos extra de la vacante (Publicar vacante)
 alter table public.vacantes
-    Xadd column if not exists dias_horas        text,     -- ejemplo: "Lunes a viernes, 7:00 a 15:00"
+    add column if not exists dias_horas        text,     -- ejemplo: "Lunes a viernes, 7:00 a 15:00"
     add column if not exists areas_experiencia text[],   -- areas que pide la vacante
     add column if not exists etapas_seleccion  text[];   -- RF-055: etapas del proceso
