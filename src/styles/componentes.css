@@ -910,7 +910,8 @@ Campo del codigo: numeros para que sea facil ver cuantos numeros lleva escritos 
 /* Hace mas angosto el contenido de la pagina y lo centra.
    Es el mismo ancho del formulario (47.5rem) para que todo quede alineado */
 .contenedor--angosto {
-    width: min(100% - 2 * var(--margen-lateral), 47.5rem);
+    width: min(100%, 47.5rem);
+    margin-inline: auto; /* en React va dentro del main, asi que lo centro aqui */
 }
 
 /* PERFIL DEL CANDIDATO (perfil-candidato.html) */

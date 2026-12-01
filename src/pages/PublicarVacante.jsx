@@ -767,27 +767,18 @@ export default function PublicarVacante() {
                             maxWidth: '480px',
                             backgroundColor: 'white',
                             textAlign: 'center',
+                            justifyItems: 'center',
                             padding: '32px',
                             borderRadius: '16px'
                         }}
                     >
 
-                        <svg
-                            width="64"
-                            height="64"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="#32845b"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
-                        >
-
-                            <circle cx="12" cy="12" r="10" />
-                            <path d="m8 12 3 3 5-6" />
-
-                        </svg>
+                        {/* Mismo icono que en la confirmacion del registro */}
+                        <div className="confirmacion__icono">
+                            <svg className="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </div>
 
                         <h2 id="titulo-confirmacion">
 
