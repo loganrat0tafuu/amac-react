@@ -69,8 +69,6 @@ export default function Login() {
                 {enviando ? 'Entrando…' : 'Iniciar sesión'}
             </button>
 
-            <Link to="/recuperar-contrasena">¿Olvidó su contraseña?</Link>
-
             <hr />
 
             <p><strong>¿Todavía no tiene cuenta?</strong></p>
