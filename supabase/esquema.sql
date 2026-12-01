@@ -275,3 +275,9 @@ alter table public.vacantes
 -- CAMBIOS NUESTROS: como prefiere el candidato que lo contacte la empresa
 alter table public.solicitudes
   add column if not exists contacto_por text check (contacto_por in ('telefono', 'correo'));
+
+-- CAMBIOS NUESTROS: los visitantes sin cuenta solo ven nombre y giro de la empresa
+-- (la politica del profe deja ver los perfiles de empresas, y nosotras les agregamos
+-- RFC, direccion y datos de la persona de contacto)
+revoke select on public.perfiles from anon;
+grant select (id, rol, nombre, giro) on public.perfiles to anon;
