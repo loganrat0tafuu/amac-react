@@ -7,6 +7,7 @@ import RutaProtegida from './components/RutaProtegida'
 
 // Páginas públicas
 import ListadoVacantes from './pages/ListadoVacantes'
+import DetalleVacante from './pages/DetalleVacante'
 import Login from './pages/Login'
 import RegistroCandidato from './pages/RegistroCandidato'
 import RegistroEmpresa from './pages/RegistroEmpresa'
