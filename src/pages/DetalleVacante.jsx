@@ -39,6 +39,12 @@ export default function DetalleVacante() {
   // Si ya se postulo a esta vacante, aqui guardo su solicitud (estatus y fecha)
   const [miSolicitud, setMiSolicitud] = useState(null)
 
+
+  // Cuando llega el perfil, marco lo que eligio en su registro (solo si si tiene telefono)
+  useEffect(() => {
+    setContacto(perfil?.aviso_por === 'celular' && perfil?.telefono ? 'telefono' : 'correo')
+  }, [perfil])
+
   // Traer la vacante de la direccion /vacantes/:id
   useEffect(() => {
     let vigente = true
