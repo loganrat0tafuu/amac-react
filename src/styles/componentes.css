@@ -17,7 +17,8 @@ Estilos que vamos a reutilizar en las paginas de AMAC!!!! */
 /* se pone el titulo a la izquierda y las acciones a la derecha */
 .encabezado-panel {
     display: flex;
-    flex-wrap: wrap; /* Si no caben, los elementos pasan a otra fila */
+    flex-wrap: wrap;
+    /* Si no caben, los elementos pasan a otra fila */
     justify-content: space-between;
     align-items: flex-end;
     gap: var(--espacio-3);
@@ -41,18 +42,21 @@ Estilos que vamos a reutilizar en las paginas de AMAC!!!! */
 /* BOTONES */
 /* Estilos que comparten todos los botones */
 .boton {
-    display: inline-flex; /* Acomoda el icono y el texto en una fila */
+    display: inline-flex;
+    /* Acomoda el icono y el texto en una fila */
     align-items: center;
     justify-content: center;
     gap: var(--espacio-1);
     min-height: var(--alto-boton);
     padding: 0 1.25rem;
-    border: var(--grosor-borde) solid transparent; /* se mantiene el mismo tamaño aunque el borde sea invisible */
+    border: var(--grosor-borde) solid transparent;
+    /* se mantiene el mismo tamaño aunque el borde sea invisible */
     border-radius: var(--radio-boton);
     font-weight: 700;
     text-align: center;
-    text-decoration: none; /* se quita el subrayado de los enlaces que parecen botones */
-    cursor: pointer; 
+    text-decoration: none;
+    /* se quita el subrayado de los enlaces que parecen botones */
+    cursor: pointer;
 }
 
 /*COLORES !*/
@@ -98,7 +102,7 @@ Estilos que vamos a reutilizar en las paginas de AMAC!!!! */
     display: inline-flex;
     align-items: center;
     gap: var(--espacio-1);
-    min-height: 2.875rem; 
+    min-height: 2.875rem;
     padding: 0 0.625rem;
     border: none;
     background: none;
@@ -110,7 +114,8 @@ Estilos que vamos a reutilizar en las paginas de AMAC!!!! */
 /* Acomodo varios botones en una fila */
 .grupo-botones {
     display: flex;
-    flex-wrap: wrap; /* Si no caben, pasan a otra fila */
+    flex-wrap: wrap;
+    /* Si no caben, pasan a otra fila */
     gap: var(--espacio-2);
 }
 
@@ -119,7 +124,8 @@ Estilos que vamos a reutilizar en las paginas de AMAC!!!! */
 .tarjeta {
     display: grid;
     gap: var(--espacio-3);
-    align-content: start; /* se empieza  a acomodar el contenido desde arriba */
+    align-content: start;
+    /* se empieza  a acomodar el contenido desde arriba */
     padding: var(--espacio-4);
     background-color: var(--fondo);
     border: var(--grosor-borde) solid var(--gris);
@@ -167,7 +173,7 @@ Estilos que vamos a reutilizar en las paginas de AMAC!!!! */
 }
 
 /* Permito que los elementos ocupen todo el ancho */
-.lista > li {
+.lista>li {
     max-width: none;
 }
 
@@ -196,9 +202,11 @@ Estilos que vamos a reutilizar en las paginas de AMAC!!!! */
     display: inline-flex;
     align-items: center;
     gap: var(--espacio-1);
-    width: fit-content; /* El ancho se ajusta al texto */
+    width: fit-content;
+    /* El ancho se ajusta al texto */
     padding: 0.375rem var(--espacio-3);
-    border-radius: 999px; /* Redondeo la etiqueta para que parezca una pastilla */
+    border-radius: 999px;
+    /* Redondeo la etiqueta para que parezca una pastilla */
     font-weight: 700;
 }
 
@@ -250,7 +258,8 @@ Estilos que vamos a reutilizar en las paginas de AMAC!!!! */
 /* Acomodo varias etiquetas en una fila */
 .etiquetas-experiencia {
     display: flex;
-    flex-wrap: wrap; /* Si no caben, pasan a la siguiente fila */
+    flex-wrap: wrap;
+    /* Si no caben, pasan a la siguiente fila */
     gap: var(--espacio-1);
     padding: 0;
     list-style: none;
@@ -262,8 +271,9 @@ Estilos que vamos a reutilizar en las paginas de AMAC!!!! */
     display: grid;
     gap: var(--espacio-4);
     width: 47.5rem;
-    max-width: 100%; /* Evito que el formulario se salga de la pantalla */
-    margin: 0 auto; 
+    max-width: 100%;
+    /* Evito que el formulario se salga de la pantalla */
+    margin: 0 auto;
 }
 
 /* Hago mas angosto el formulario de inicio de sesion */
@@ -307,7 +317,8 @@ fieldset legend {
 .campo-formulario textarea {
     min-height: 8.25rem;
     padding: 0.875rem var(--espacio-3);
-    resize: vertical; /* Permito cambiar la altura, pero no el ancho */
+    resize: vertical;
+    /* Permito cambiar la altura, pero no el ancho */
 }
 
 /* Texto de ayuda debajo del campo */
@@ -317,9 +328,10 @@ fieldset legend {
 
 /* Acomodo el boton Mostrar dentro de la contraseña */
 .campo-formulario__grupo {
-    position: relative; /* Tomo esta caja como referencia para colocar el boton */
+    position: relative;
+    /* Tomo esta caja como referencia para colocar el boton */
     display: flex;
-    align-items: center; 
+    align-items: center;
 }
 
 /* Dejo espacio para que el texto no quede debajo de Mostrar */
@@ -347,7 +359,8 @@ fieldset {
     display: flex;
     align-items: center;
     gap: var(--espacio-2);
-    min-height: 3rem; /* Dejo espacio suficiente para tocar la opcion */
+    min-height: 3rem;
+    /* Dejo espacio suficiente para tocar la opcion */
     cursor: pointer;
 }
 
@@ -355,13 +368,16 @@ fieldset {
 .opcion input {
     width: 1.625rem;
     height: 1.625rem;
-    flex: none; /* Evito que la casilla se haga mas pequeña */
-    accent-color: var(--marino); /* Cambio el color cuando marco la casilla */
+    flex: none;
+    /* Evito que la casilla se haga mas pequeña */
+    accent-color: var(--marino);
+    /* Cambio el color cuando marco la casilla */
 }
 
 /* Separo los botones de Regresar y Continuar */
 .formulario-acciones {
-    display: grid; /* En celular los acomodo uno debajo de otro */
+    display: grid;
+    /* En celular los acomodo uno debajo de otro */
     gap: var(--espacio-3);
     padding-top: var(--espacio-5);
     border-top: var(--grosor-borde) solid var(--linea);
@@ -377,7 +393,8 @@ hr {
 /* Acomodo los pasos en una fila */
 .pasos {
     display: flex;
-    flex-wrap: wrap; /* Si no caben en celular, pasan abajo */
+    flex-wrap: wrap;
+    /* Si no caben en celular, pasan abajo */
     align-items: center;
     gap: var(--espacio-3);
     padding: 0;
@@ -402,7 +419,8 @@ hr {
     height: 2.5rem;
     background-color: var(--fondo);
     border: var(--grosor-borde) solid var(--borde);
-    border-radius: 50%; /* Con 50% hago que el borde sea circular */
+    border-radius: 50%;
+    /* Con 50% hago que el borde sea circular */
 }
 
 /* Flex: 1 hace que la linea ocupe el espacio disponible */
@@ -441,7 +459,8 @@ hr {
 /* Creo la caja para subir el curriculum, logo o portada */
 .subida-archivo {
     display: grid;
-    justify-items: start; /* Evito que el boton ocupe toda la fila */
+    justify-items: start;
+    /* Evito que el boton ocupe toda la fila */
     gap: var(--espacio-2);
     padding: 1.25rem;
     border: var(--grosor-borde) solid var(--borde);
@@ -449,7 +468,7 @@ hr {
 }
 
 /* Con + marco el label que esta justo despues del input al usar Tab */
-.subida-archivo input:focus-visible + label {
+.subida-archivo input:focus-visible+label {
     outline: 3px solid var(--marino);
     outline-offset: 3px;
 }
@@ -458,7 +477,8 @@ hr {
 /* Estilos que comparten los mensajes */
 .mensaje {
     display: flex;
-    align-items: flex-start; /* Dejo el icono alineado arriba si el texto ocupa varias lineas */
+    align-items: flex-start;
+    /* Dejo el icono alineado arriba si el texto ocupa varias lineas */
     gap: var(--espacio-2);
     padding: var(--espacio-3) 1.25rem;
     border-radius: var(--radio-boton);
@@ -486,11 +506,14 @@ hr {
     right: 0;
     bottom: 0;
     left: 0;
-    z-index: 50; /* Coloco la ventana encima de los demas elementos */
+    z-index: 50;
+    /* Coloco la ventana encima de los demas elementos */
     align-items: center;
-    justify-content: center; /* Centro la tarjeta dentro de la ventana */
+    justify-content: center;
+    /* Centro la tarjeta dentro de la ventana */
     padding: var(--margen-lateral);
-    background-color: rgb(32 41 69 / 0.6); /* Uso un fondo marino transparente */
+    background-color: rgb(32 41 69 / 0.6);
+    /* Uso un fondo marino transparente */
 }
 
 /* Con :target muestro la ventana al entrar a su enlace #id */
@@ -576,7 +599,7 @@ hr {
     /* Divido Mis vacantes en tres columnas */
     .tarjeta--fila-3,
     .tabla-cabecera--3 {
-        grid-template-columns:  5fr 2fr 2fr;
+        grid-template-columns: 5fr 2fr 2fr;
         align-items: baseline;
     }
 
@@ -746,7 +769,7 @@ hr {
 }
 
 /* Tarjeta de candidato: sus dos columnas acomodan el contenido con espacio */
-.tarjeta--candidato > div {
+.tarjeta--candidato>div {
     display: grid;
     gap: var(--espacio-2);
     align-content: start;
@@ -777,6 +800,7 @@ hr {
 
 /* COMPUTADORA: 1024px o mas */
 @media (min-width: 1024px) {
+
     /* Mis solicitudes: contenido de cada fila centrado en vertical */
     .tarjeta.tarjeta--fila {
         align-items: center;
@@ -790,7 +814,8 @@ hr {
 
 /* MIS VACANTES: botones mas compactos para que quepan en una linea */
 .tarjeta--fila-3 .boton {
-    min-height: 2.75rem; /* 44px, el minimo para que se puedan tocar */
+    min-height: 2.75rem;
+    /* 44px, el minimo para que se puedan tocar */
     padding: 0 1rem;
 }
 
@@ -820,14 +845,16 @@ hr {
 /* El corazon del boton va relleno de coral */
 .boton--guardada .icono {
     color: var(--coral);
-    fill: currentColor; /* currentColor usa el mismo color de arriba */
+    fill: currentColor;
+    /* currentColor usa el mismo color de arriba */
 }
 
 /* PERFIL DE LA EMPRESA (perfil-empresa.html) */
 /* Cuadro azul donde va la portada de la empresa */
 .portada {
     display: grid;
-    place-items: center; /* centro el texto adentro */
+    place-items: center;
+    /* centro el texto adentro */
     min-height: 9.5rem;
     border-radius: var(--radio-tarjeta);
     background-color: var(--azul-amac);
@@ -836,7 +863,8 @@ hr {
 /* Logo a la izquierda y nombre de la empresa a la derecha */
 .empresa-encabezado {
     display: flex;
-    flex-wrap: wrap; /* en celular si no cabe se baja */
+    flex-wrap: wrap;
+    /* en celular si no cabe se baja */
     align-items: flex-start;
     gap: var(--espacio-4);
 }
@@ -864,15 +892,18 @@ hr {
 /* RECUPERAR CONTRASEÑA (recuperar-contrasena.html) */
 /* Enlace centrado dentro del formulario, como "Regresar a iniciar sesión" */
 .enlace-centrado {
-    justify-self: center; /* lo centra dentro del grid del formulario */
+    justify-self: center;
+    /* lo centra dentro del grid del formulario */
 }
 
 /* CODIGO DE VERIFICACION (codigo-contrasena.html) 
 Campo del codigo: numeros para que sea facil ver cuantos numeros lleva escritos */
 .campo-formulario .campo-codigo {
     font-size: var(--texto-h2);
-    font-weight: 700; /* num en negritas */
-    letter-spacing: 0.5em; /* espacio entre cada numero */
+    font-weight: 700;
+    /* num en negritas */
+    letter-spacing: 0.5em;
+    /* espacio entre cada numero */
     text-align: center;
 }
 
@@ -911,7 +942,8 @@ Campo del codigo: numeros para que sea facil ver cuantos numeros lleva escritos 
    Es el mismo ancho del formulario (47.5rem) para que todo quede alineado */
 .contenedor--angosto {
     width: min(100%, 47.5rem);
-    margin-inline: auto; /* en React va dentro del main, asi que lo centro aqui */
+    margin-inline: auto;
+    /* en React va dentro del main, asi que lo centro aqui */
 }
 
 /* PERFIL DEL CANDIDATO (perfil-candidato.html) */
@@ -928,9 +960,20 @@ Campo del codigo: numeros para que sea facil ver cuantos numeros lleva escritos 
 .grupo-botones--derecha {
     justify-content: flex-end;
 }
- 
+
 /* La portada ocupa todo el ancho de su columna (dentro de .pila los elementos se encogen) */
 .pila .portada {
     justify-self: stretch;
 }
- 
+
+/* MIS SOLICITUDES EN REACT */
+/* En React abrimos la ventana con una variable, no con :target */
+.ventana--abierta {
+    display: flex;
+}
+
+/* Cuando no hay solicitudes: todo centrado en la caja gris, como en el Figma */
+.vacio {
+    justify-items: center;
+    text-align: center;
+}

@@ -48,10 +48,12 @@ export default function SolicitudesRecibidas() {
                 vacante_id,
                 estatus,
                 creada_en,
+                contacto_por,
                 vacante:vacantes(titulo),
                 candidato:perfiles(
                 nombre,
                 apellido_paterno,
+                telefono,
                 edad,
                 colonia,
                 experiencia
@@ -94,7 +96,7 @@ export default function SolicitudesRecibidas() {
         const { error } = await supabase
             .from('solicitudes')
             .update({
-                estatus: cambios[s.id] || 'En revisión'
+                estatus: cambios[s.id] || (s.estatus === 'Enviada' ? 'En revisión' : s.estatus)
             })
             .eq('id', s.id)
 
@@ -388,20 +390,19 @@ export default function SolicitudesRecibidas() {
 
                                     <p className="texto-2">
 
-                                        {s.candidato?.edad ??
-                                            'Edad no disponible'}
+                                        {/* solo pongo lo que si tenga, para que no diga "no disponible años" */}
+                                        {s.candidato?.edad && `${s.candidato.edad} años`}
+                                        {s.candidato?.edad && s.candidato?.colonia && ', '}
+                                        {s.candidato?.colonia && `vive en ${s.candidato.colonia}`}
 
-                                        {' '}años, vive en{' '}
+                                        {/* el salto de renglon solo si arriba hay edad o colonia */}
+                                        {(s.candidato?.edad || s.candidato?.colonia) && <br />}
 
-                                        {s.candidato?.colonia ??
-                                            'Sin especificar'}
-
-                                        <br />
 
                                         Solicitud del{' '}
 
                                         {new Date(s.creada_en)
-                                            .toLocaleDateString('es-MX')}
+                                            .toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}
 
                                     </p>
 
@@ -420,6 +421,11 @@ export default function SolicitudesRecibidas() {
                                         {s.candidato?.experiencia ??
                                             'Sin especificar'}
 
+                                    </p>
+
+                                    <p>
+                                        <strong>Prefiere que lo contacten: </strong>
+                                        {s.contacto_por === 'telefono' ? `por teléfono (${s.candidato?.telefono})` : 'por correo'}
                                     </p>
 
                                     {/* Etiquetas de experiencia */}
@@ -481,7 +487,7 @@ export default function SolicitudesRecibidas() {
                                         <select
                                             id={'cambiar-' + s.id}
                                             value={
-                                                cambios[s.id] || 'En revisión'
+                                                cambios[s.id] || (s.estatus === 'Enviada' ? 'En revisión' : s.estatus)
                                             }
                                             onChange={e =>
                                                 setCambios({

@@ -271,3 +271,7 @@ alter table public.vacantes
     add column if not exists dias_horas        text,     -- ejemplo: "Lunes a viernes, 7:00 a 15:00"
     add column if not exists areas_experiencia text[],   -- areas que pide la vacante
     add column if not exists etapas_seleccion  text[];   -- RF-055: etapas del proceso
+
+-- CAMBIOS NUESTROS: como prefiere el candidato que lo contacte la empresa
+alter table public.solicitudes
+  add column if not exists contacto_por text check (contacto_por in ('telefono', 'correo'));
