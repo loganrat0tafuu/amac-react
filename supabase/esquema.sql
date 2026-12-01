@@ -1,6 +1,4 @@
--- =========================================================
 -- TABLAS
--- =========================================================
 
 -- Un perfil por cada usuario de Supabase Auth (candidato, empresa o admin)
 create table public.perfiles (
@@ -45,10 +43,7 @@ create table public.solicitudes (
     unique (vacante_id, candidato_id)           -- RF-004: no aplicar dos veces
 );
 
--- =========================================================
--- CREAR EL PERFIL AUTOMÁTICAMENTE AL REGISTRARSE
--- (los datos llegan en options.data de supabase.auth.signUp)
--- =========================================================
+-- CREAR EL PERFIL AUTOMÁTICAMENTE AL REGISTRARSE (los datos llegan en options.data de supabase.auth.signUp)
 create function public.crear_perfil()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
@@ -71,10 +66,7 @@ create trigger al_crear_usuario
     after insert on auth.users
     for each row execute function public.crear_perfil();
 
--- =========================================================
--- FUNCIONES AUXILIARES PARA LAS POLÍTICAS
--- (security definer evita que las políticas se llamen entre sí en bucle)
--- =========================================================
+-- FUNCIONES AUXILIARES PARA LAS POLÍTICAS (security definer evita que las políticas se llamen entre sí en bucle)
 create function public.mi_rol()
 returns text language sql stable security definer set search_path = '' as $$
     select rol from public.perfiles where id = auth.uid()
@@ -106,9 +98,7 @@ returns boolean language sql stable security definer set search_path = '' as $$
     )
 $$;
 
--- =========================================================
 -- SEGURIDAD POR FILA (RLS) — RF-010
--- =========================================================
 alter table public.perfiles    enable row level security;
 alter table public.vacantes    enable row level security;
 alter table public.solicitudes enable row level security;
@@ -172,10 +162,7 @@ create policy "Empresa cambia el estatus" on public.solicitudes
 revoke update on public.solicitudes from anon, authenticated;
 grant update (estatus) on public.solicitudes to authenticated;
 
--- =========================================================
--- CAMBIOS NUESTROS: datos extra del registro de candidato
--- (el PDF dice que podemos agregar columnas)
--- =========================================================
+-- CAMBIOS NUESTROS: datos extra del registro de candidato (el PDF dice que podemos agregar columnas)
 alter table public.perfiles
     add column apellido_paterno text,
     add column apellido_materno text,
@@ -226,9 +213,7 @@ $$;
 grant update (apellido_paterno, apellido_materno, fecha_nacimiento, sexo, estudios, aviso_por, calle, codigo_postal, municipio, areas, habilidades)
     on public.perfiles to authenticated;
 
--- =========================================================
 -- CAMBIOS NUESTROS: datos extra del registro de empresa
--- =========================================================
 alter table public.perfiles
     add column rfc                       text,
     add column contacto_nombres          text,
@@ -280,3 +265,9 @@ $$;
 -- El RFC no, porque en mi-empresa.html dice que no se puede cambiar
 grant update (contacto_nombres, contacto_apellido_paterno, contacto_apellido_materno, contacto_telefono, contacto_correo)
     on public.perfiles to authenticated;
+
+-- CAMBIOS NUESTROS: datos extra de la vacante (Publicar vacante)
+alter table public.vacantes
+    add column if not exists dias_horas        text,     -- ejemplo: "Lunes a viernes, 7:00 a 15:00"
+    add column if not exists areas_experiencia text[],   -- areas que pide la vacante
+    add column if not exists etapas_seleccion  text[];   -- RF-055: etapas del proceso
