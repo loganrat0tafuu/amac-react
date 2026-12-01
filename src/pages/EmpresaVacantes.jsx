@@ -24,6 +24,7 @@ export default function EmpresaVacantes() {
         const { data, error } = await supabase
             .from('vacantes')
             .select('*, solicitudes(count)')
+            .neq('solicitudes.estatus', 'Cancelada') // RF-006: las retiradas ya no cuentan para la empresa
             .eq('empresa_id', sesion.user.id)
             .order('creada_en', { ascending: false })
 

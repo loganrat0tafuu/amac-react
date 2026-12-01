@@ -69,6 +69,11 @@ export default function App() {
             element={<RegistroEmpresa />}
           />
 
+          <Route
+            path="/vacantes/:id"
+            element={<DetalleVacante />}
+          />
+
           {/* PÁGINAS PROTEGIDAS DEL CANDIDATO */}
 
           <Route
