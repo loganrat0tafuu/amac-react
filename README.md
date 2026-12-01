@@ -169,4 +169,10 @@ Como la página es para personas de 60 años o más, desde la Entrega 2 cuidamos
 | **Lectores de pantalla** | La página está en español (`lang="es"`). El menú marca dónde estás con `aria-current="page"`. Los iconos tienen `aria-hidden="true"`, y los botones repetidos dicen a qué vacante pertenecen con texto `solo-lector`. Los errores usan `role="alert"` y los avisos `role="status"`. |
 | **Celular** | Todo se acomoda de 320 px a 1440 px. En pantallas chicas el menú se vuelve un botón de "Menú" y las columnas se ponen una abajo de otra. |
 
-**Lighthouse (accesibilidad) en la versión de Vercel:** [PUNTAJE]
+### Resultado de Lighthouse
+
+Lo corrimos en la página de Vercel, en una ventana de incógnito y en modo Mobile. Sacamos 100 en accesibilidad, igual que en la Entrega 2.
+
+![Puntajes de Lighthouse: Performance 94, Accesibilidad 100, Buenas prácticas 100 y SEO 100](docs/docslighthouse-puntajes.png)
+
+La primera vez el SEO salió en 83, porque faltaban la descripción de la página y el archivo `robots.txt`. Los agregamos y subió a 100.
