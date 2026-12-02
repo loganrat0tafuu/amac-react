@@ -4,10 +4,10 @@ Bolsa de trabajo para personas de 60 años o más, hecha para **asociAMayores A.
 
 Es la Entrega 3 del proyecto: pasamos el diseño de la Entrega 2 (HTML y CSS) a una aplicación funcional con **React**, **Supabase** y **Vercel**.
 
-- **Página en línea:** [PONER AQUÍ LA URL DE VERCEL]
+- **Página en línea:** https://amac-react-beta.vercel.app/
 - **Repositorio:** https://github.com/loganrat0tafuu/amac-react
-- **Video de la presentación:** [PONER AQUÍ EL ENLACE AL VIDEO]
-- **Diapositivas:** [PONER AQUÍ EL ENLACE O EL PDF]
+- **Video de la presentación:** https://drive.google.com/file/d/1lMUXEeE_A5p-YwpdEU640ve3X1RdThBq/view?usp=drivesdk
+- **Diapositivas:** https://canva.link/wzjm6pn06fru1lw 
 
 ---
 
