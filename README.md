@@ -66,11 +66,14 @@ Para crear la base de datos desde cero, se corre todo `supabase/esquema.sql` en 
 
 ## Cuentas de prueba
 
-| Cuenta | Correo | Contraseña |
-|---|---|---|
-| Candidato aprobado | [correo] | [contraseña] |
-| Candidato sin aprobar | [correo] | [contraseña] |
-| Empresa | [correo] | [contraseña] |
+
+| Tipo de cuenta | Correo electrónico | Contraseña | Estatus |
+|---|---|---|---|
+| Usuario | rosa.prueba.amac@gmail.com | Amac2026 | Aprobado |
+| Usuario | manuel.prueba.amac@gmail.com | Amac2026 | Sin aprobar |
+| Usuario | carmen.prueba.amac@gmail.com | Amac2026 | Aprobado |
+| Empresa | laespiga.prueba.amac@gmail.com | Amac2026 | — |
+| Empresa | hotelsantalucia.prueba.amac@gmail.com | Amac2026 | — |
 
 El candidato sin aprobar no se puede postular; le sale un aviso de que AMAC todavía no revisa su registro. Para aprobar a alguien, en Supabase se abre la tabla `perfiles` y se cambia `aprobado` a `true`.
 
